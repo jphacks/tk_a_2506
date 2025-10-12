@@ -17,6 +17,7 @@ import CoreML
 import CoreMedia
 import UIKit
 import YOLO
+import TTSKit
 
 // MARK: - Extensions
 extension Result {
@@ -62,8 +63,14 @@ class ViewController: UIViewController, YOLOViewDelegate {
   @IBOutlet weak var logoImage: UIImageView!
 
   let selection = UISelectionFeedbackGenerator()
-
-  // Store current loading entry for external display notification (Optional feature)
+    
+  // MARK: - 音声警告機能プロパティ
+//  private let synthesizer = AVSpeechSynthesizer()
+//  private var lastWarningTime: Date?
+//  private let warningCooldown: TimeInterval = 5.0 // 警告のクールダウンタイム（5秒）
+//  private let warningTargets: Set<String> = ["knife", "scissors"] // 警告したいクラス名をここに追加
+//
+//  // Store current loading entry for external display notification (Optional feature)
   var currentLoadingEntry: ModelEntry?
 
   // Custom model selection button (created programmatically)
@@ -551,6 +558,18 @@ class ViewController: UIViewController, YOLOViewDelegate {
       // Only set inference flag on YOLOView if no external display
       if !hasExternalDisplay {
         self.yoloView.setInferenceFlag(ok: success)
+          //try SpeechSynthesizer.shared.speakEnglish("Let's enjoy the hackathon!")
+      do {
+          // try SpeechSynthesizer.shared.speak("こんにちは", language: .jaJP)
+          // 上記のユーザーコードは throws する可能性があるため、do-catchで囲みます。
+          // もし SpeechSynthesizer がなければ、標準のAVSpeechSynthesizerを使います。
+          let synthesizer = AVSpeechSynthesizer()
+          let utterance = AVSpeechUtterance(string: "こんにちは")
+          utterance.voice = AVSpeechSynthesisVoice(language: "ja-JP")
+          synthesizer.speak(utterance)
+          print("🔊 音声「こんにちは」を再生しました。")
+      }
+
       }
 
       if success {

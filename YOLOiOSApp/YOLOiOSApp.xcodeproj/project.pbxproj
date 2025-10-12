@@ -30,6 +30,7 @@
 		73D95D192D45DAA50050E640 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 73D95D182D45DAA50050E640 /* ZIPFoundation */; };
 		73D95D1B2D45DB800050E640 /* RemoteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D95D1A2D45DB800050E640 /* RemoteModels.swift */; };
 		73D95D1C2D45DB900050E640 /* ModelSelectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D95D1B2D45DB900050E640 /* ModelSelectionManager.swift */; };
+		EFF62F9D2E9B4B3A00B10035 /* TTSKit in Frameworks */ = {isa = PBXBuildFile; productRef = EFF62F9C2E9B4B3A00B10035 /* TTSKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,6 +64,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EFF62F9D2E9B4B3A00B10035 /* TTSKit in Frameworks */,
 				73220ED32D373C2E00A94B92 /* YOLO in Frameworks */,
 				73D95D192D45DAA50050E640 /* ZIPFoundation in Frameworks */,
 			);
@@ -174,6 +176,7 @@
 			packageReferences = (
 				73220ED12D373C2E00A94B92 /* XCLocalSwiftPackageReference "../" */,
 				73D95D172D45DAA50050E640 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
+				EFF62F9B2E9B4B3A00B10035 /* XCLocalSwiftPackageReference "../../../Downloads/TTSKit" */,
 			);
 			productRefGroup = 7BCB411821C3096100BFC4D0 /* Products */;
 			projectDirPath = "";
@@ -451,6 +454,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../;
 		};
+		EFF62F9B2E9B4B3A00B10035 /* XCLocalSwiftPackageReference "../../../Downloads/TTSKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../../Downloads/TTSKit;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -473,6 +480,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 73D95D172D45DAA50050E640 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
 			productName = ZIPFoundation;
+		};
+		EFF62F9C2E9B4B3A00B10035 /* TTSKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TTSKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

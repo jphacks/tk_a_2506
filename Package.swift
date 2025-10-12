@@ -16,14 +16,19 @@ let package = Package(
       targets: ["YOLO"])
   ],
   dependencies: [
-    .package(url: "https://github.com/weichsel/ZIPFoundation.git", from: "0.9.19")
+    .package(url: "https://github.com/weichsel/ZIPFoundation.git", from: "0.9.19"),
+    .package(url: "https://github.com/sk-226/TTSKit.git", branch: "main")
   ],
   targets: [
     // Targets are the basic building blocks of a package, defining a module or a test suite.
     // Targets can depend on other targets in this package and products from dependencies.
     .target(
       name: "YOLO",
-      dependencies: ["ZIPFoundation"]),
+      dependencies: [
+        "ZIPFoundation",
+        .product(name: "TTSKit", package: "TTSKit")
+      ]
+    ),
     .testTarget(
       name: "YOLOTests",
       dependencies: ["YOLO"],
