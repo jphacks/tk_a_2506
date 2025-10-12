@@ -75,8 +75,7 @@ class ViewController: UIViewController, YOLOViewDelegate {
   private var loadingOverlayView: UIView?
 
   private let speechSynthesizer = AVSpeechSynthesizer()
-  private let targetLabels: Set<String> = ["person"]
-  private let labelDisplayNames: [String: String] = ["person": "人"]
+  private var speechTargetConfigs: [String: String] = [:]
   private var lastSpokenLabel: String?
   private var lastSpeechTimestamp: Date = .distantPast
   private let speechCooldown: TimeInterval = 3.0
@@ -129,6 +128,10 @@ class ViewController: UIViewController, YOLOViewDelegate {
 
   override func viewDidLoad() {
     super.viewDidLoad()
+
+    configureSpeechTargets([
+      "person": "人"
+    ])
 
     // Debug: Check model folders
     debugCheckModelFolders()
@@ -774,9 +777,15 @@ extension ViewController {
 }
 
 private extension ViewController {
+  func configureSpeechTargets(_ configs: [String: String]) {
+    speechTargetConfigs = configs.reduce(into: [:]) { result, entry in
+      result[entry.key.lowercased()] = entry.value
+    }
+  }
+
   func handleSpeech(for result: YOLOResult) {
     let matchingDetections = result.boxes.filter { box in
-      targetLabels.contains(box.cls.lowercased()) && box.conf >= minConfidenceToSpeak
+      speechTargetConfigs[box.cls.lowercased()] != nil && box.conf >= minConfidenceToSpeak
     }
 
     guard let detection = matchingDetections.max(by: { $0.conf < $1.conf }) else {
@@ -801,7 +810,7 @@ private extension ViewController {
         speechSynthesizer.stopSpeaking(at: .immediate)
       }
 
-      let baseLabel = labelDisplayNames[normalizedKey]
+      let baseLabel = speechTargetConfigs[normalizedKey]
         ?? detection.cls.replacingOccurrences(of: "_", with: " ")
       let message = "\(baseLabel)が検出されました"
       let utterance = AVSpeechUtterance(string: message)
