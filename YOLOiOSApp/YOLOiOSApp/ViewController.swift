@@ -76,7 +76,7 @@ class ViewController: UIViewController, YOLOViewDelegate {
 
   // MARK: - Constants
   private struct Constants {
-    static let defaultTaskIndex = 2  // Detect
+    static let defaultTaskIndex = 0  // Detect
     static let tableRowHeight: CGFloat = 30
     static let logoURL = "https://www.ultralytics.com"
     static let progressViewWidth: CGFloat = 200
@@ -105,11 +105,7 @@ class ViewController: UIViewController, YOLOViewDelegate {
   }
 
   let tasks: [(name: String, folder: String, yoloTask: YOLOTask)] = [
-    ("Classify", "ClassifyModels", .classify),
-    ("Segment", "SegmentModels", .segment),
     ("Detect", "DetectModels", .detect),
-    ("Pose", "PoseModels", .pose),
-    ("OBB", "OBBModels", .obb),
   ]
 
   private var modelsForTask: [String: [String]] = [:]
@@ -602,7 +598,7 @@ class ViewController: UIViewController, YOLOViewDelegate {
   }
 
   private func setupModelSegmentedControl() {
-    modelSegmentedControl.isHidden = false
+    modelSegmentedControl.isHidden = true
     modelSegmentedControl.overrideUserInterfaceStyle = .dark
     modelSegmentedControl.apportionsSegmentWidthsByContent = true
     modelSegmentedControl.addTarget(
