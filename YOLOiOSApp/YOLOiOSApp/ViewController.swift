@@ -74,6 +74,14 @@ class ViewController: UIViewController, YOLOViewDelegate {
 
   private var loadingOverlayView: UIView?
 
+  private let speechSynthesizer = AVSpeechSynthesizer()
+  private let targetLabels: Set<String> = ["person"]
+  private let labelDisplayNames: [String: String] = ["person": "人"]
+  private var lastSpokenLabel: String?
+  private var lastSpeechTimestamp: Date = .distantPast
+  private let speechCooldown: TimeInterval = 3.0
+  private let minConfidenceToSpeak: Float = 0.5
+
   // MARK: - Constants
   private struct Constants {
     static let defaultTaskIndex = 0  // Detect
@@ -748,7 +756,7 @@ extension ViewController {
 
   func yoloView(_ view: YOLOView, didReceiveResult result: YOLOResult) {
     DispatchQueue.main.async { [weak self] in
-      guard self != nil else { return }
+      guard let self else { return }
       // Share results with external display (Optional external display feature)
       ExternalDisplayManager.shared.shareResults(result)
 
@@ -758,7 +766,47 @@ extension ViewController {
         object: nil,
         userInfo: ["result": result]
       )
+
+      self.handleSpeech(for: result)
     }
   }
 
+}
+
+private extension ViewController {
+  func handleSpeech(for result: YOLOResult) {
+    let matchingDetections = result.boxes.filter { box in
+      targetLabels.contains(box.cls.lowercased()) && box.conf >= minConfidenceToSpeak
+    }
+
+    guard let detection = matchingDetections.max(by: { $0.conf < $1.conf }) else {
+      lastSpokenLabel = nil
+      return
+    }
+
+    let now = Date()
+    let normalizedKey = detection.cls.lowercased()
+
+    if lastSpokenLabel == normalizedKey,
+       now.timeIntervalSince(lastSpeechTimestamp) < speechCooldown
+    {
+      return
+    }
+
+    lastSpokenLabel = normalizedKey
+    lastSpeechTimestamp = now
+
+    Task { @MainActor in
+      if speechSynthesizer.isSpeaking {
+        speechSynthesizer.stopSpeaking(at: .immediate)
+      }
+
+      let baseLabel = labelDisplayNames[normalizedKey]
+        ?? detection.cls.replacingOccurrences(of: "_", with: " ")
+      let message = "\(baseLabel)が検出されました"
+      let utterance = AVSpeechUtterance(string: message)
+      utterance.voice = AVSpeechSynthesisVoice(language: "ja-JP")
+      speechSynthesizer.speak(utterance)
+    }
+  }
 }

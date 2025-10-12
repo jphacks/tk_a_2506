@@ -16,18 +16,11 @@ import YOLO
 
 /// A SwiftUI view that demonstrates real-time object detection using the YOLOCamera component.
 struct ContentView: View {
-  @StateObject private var audioNotifier = DetectionAudioNotifier(targetLabels: ["person"], confidenceThreshold: 0.5)
-
   var body: some View {
     YOLOCamera(
       modelPathOrName: "yolo11n",
       task: .detect,
-      cameraPosition: .back,
-      onDetection: { result in
-        Task { @MainActor in
-          audioNotifier.process(result: result)
-        }
-      }
+      cameraPosition: .back
     )
     .ignoresSafeArea()
   }
