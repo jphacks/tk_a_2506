@@ -35,7 +35,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
       window?.rootViewController = initialVC
     }
 
-    // window?.makeKeyAndVisible()
+    window?.makeKeyAndVisible()
 
     // Listen for external display connection/disconnection
     NotificationCenter.default.addObserver(
